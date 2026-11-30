@@ -281,7 +281,7 @@ If you use this code, please cite the paper:
 ```bibtex
 @misc{song2026aireviewsowncode,
   title         = {When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs},
-  author        = {Anonymous Authors},
+  author        = {Xinyuan Song},
   year          = {2026},
   eprint        = {2606.28438},
   archivePrefix = {arXiv},
