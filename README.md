@@ -5,13 +5,12 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2606.28438"><img src="https://img.shields.io/badge/arXiv-2606.28438-b31b1b.svg" alt="arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT license"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.8%2B-3776AB.svg" alt="Python 3.8+"></a>
 </p>
 
 <p align="center">
-  <strong>Official implementation of "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs."</strong>
+  <strong>Implementation accompanying the anonymous submission.</strong>
 </p>
 
 ---
@@ -128,16 +127,16 @@ code-retraining/
 
 ## Installation
 
-### 1. Clone and set up Python environments
+### 1. Download and set up Python environments
 
 SantaCoder requires an **older, pinned** `transformers` (its custom modeling code
 breaks on `transformers >= 4.36`), so it gets its own environment. The other three
 models share a general environment.
 
-```bash
-git clone git@github.com:Hik289/code-retraining.git
-cd code-retraining
+Download this review branch with **Code → Download ZIP**, extract it, and open
+a terminal in the extracted repository directory. Then run:
 
+```bash
 python3 -m venv venvs/general
 source venvs/general/bin/activate
 pip install -r requirements.txt
@@ -276,19 +275,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 
 ## Citation
 
-If you use this code, please cite the paper:
-
-```bibtex
-@misc{song2026aireviewsowncode,
-  title         = {When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs},
-  author        = {Xinyuan Song},
-  year          = {2026},
-  eprint        = {2606.28438},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SE},
-  url           = {https://arxiv.org/abs/2606.28438}
-}
-```
+Citation metadata is anonymized for peer review.
 
 ## License
 
