@@ -1,3 +1,5 @@
+<div align="center">
+
 <h1 align="center">When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs</h1>
 
 <p align="center">
@@ -14,19 +16,27 @@
   <strong>Official implementation of "When AI Reviews Its Own Code: Recursive Self-Training Collapse in Code LLMs."</strong>
 </p>
 
----
+<p align="center">
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-experimental-setup"><b>Experimental Setup</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-reproducing-the-full-grid"><b>Reproducing the full grid</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
 
-## At A Glance
+</div>
+
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | What happens when code LLMs recursively train on code filtered or reviewed by AI systems? |
-| Core method | The repository compares self-training regimes with gated review pipelines and analyzes collapse under different filters. |
-| Included artifacts | Training loops, review filters, LiveCodeBench setup, grid reproduction, result schemas, and known-pitfall notes. |
-| Fast validation | `bash src/run_experiment.sh santacoder none` for a single local run. |
-| Paper-scale reproduction | The 4 model x 5 filter grid via `src/run_experiment.sh` and aggregation scripts. |
+| :-- | :-- |
+| **Research question** | What happens when code LLMs recursively train on code filtered or reviewed by AI systems? |
+| **Core method** | The repository compares self-training regimes with gated review pipelines and analyzes collapse under different filters. |
+| **Included artifacts** | Training loops, review filters, LiveCodeBench setup, grid reproduction, result schemas, and known-pitfall notes. |
+| **Fast validation** | `bash src/run_experiment.sh santacoder none` for a single local run. |
+| **Paper-scale reproduction** | The 4 model x 5 filter grid via `src/run_experiment.sh` and aggregation scripts. |
 
-## Overview
+## 📖 Overview
 
 Recursive self-training can degrade code LLMs when AI-generated code re-enters
 the training corpus without fresh human data or independent quality control. This
@@ -36,7 +46,7 @@ generations, then measuring whether code review gates slow or prevent collapse.
 We compare three review regimes from the paper:
 
 | Regime | Filters in this repo | Review signal |
-|--------|----------------------|---------------|
+| :-- | :-: | :-- |
 | **No review** | `none` | Generated samples are fed directly back into training. |
 | **Human-gate review** | `compile`, `quality` | Model-independent checks such as compilation and static quality heuristics. |
 | **AI-self-gate review** | `ppl`, `binary` | Model-coupled signals such as perplexity and binary self-scoring. |
@@ -47,15 +57,13 @@ filters slow but do not eliminate collapse, and AI-self-gates can enter a
 falls. Stable recursive code training therefore needs exogenous verification
 rather than review signals coupled to the same model being retrained.
 
----
-
-## Experimental Setup
+## 🔬 Experimental Setup
 
 We run a **4 models x 5 filtering strategies** grid of cumulative self-training
 experiments and evaluate each round on HumanEval(+), MBPP(+), and LiveCodeBench.
 
 | | |
-|---|---|
+| :-- | :-- |
 | **Models** | SantaCoder (1.1B), StarCoder2-3B, Qwen2.5-Coder-1.5B, CodeLlama-7B |
 | **Filters** | `none`, `compile`, `quality`, `ppl`, `binary` |
 | **Data source** | [The Stack (dedup)](https://huggingface.co/datasets/bigcode/the-stack-dedup), Python subset |
@@ -72,23 +80,25 @@ The gated variants insert a review filter between generation and training. Only
 samples that pass the gate are used to retrain the model, letting us ablate
 human-gate and AI-self-gate review strategies.
 
+<div align="center">
+
 ![Recursive training under different review policies](assets/review_coupling_imagegen.png)
 
-[High-resolution figure (PDF)](assets/review_coupling_imagegen.pdf)
+<sub>[High-resolution figure (PDF)](assets/review_coupling_imagegen.pdf)</sub>
+
+</div>
 
 ### Filters
 
 | Filter | What it keeps |
-|--------|---------------|
+| :-: | :-- |
 | `none` | Everything; the no-review baseline. |
 | `compile` | Only samples whose code parses/compiles. |
 | `quality` | Compiles and passes lightweight quality heuristics such as length and non-repetition checks. |
 | `ppl` | Generate 4x the samples, score by the model's own perplexity, keep the lowest-perplexity top 25%. |
 | `binary` | Generate 4x the samples, score with a "good vs. bad" binary classifier prompt, keep the top 25%. |
 
----
-
-## Repository structure
+## 📁 Repository structure
 
 ```
 code-retraining/
@@ -120,13 +130,12 @@ code-retraining/
     └── PROJECT_SPEC.md
 ```
 
+> [!NOTE]
 > `train.py` and `fim.py` at the repository root are the original V1
 > (SantaCoder-only) scripts, kept for reference. The canonical, multi-model
 > pipeline lives in `src/`.
 
----
-
-## Installation
+## 💻 Installation
 
 ### 1. Clone and set up Python environments
 
@@ -177,9 +186,7 @@ export PYTHONPATH=$(pwd):$PYTHONPATH
 If `THE_STACK_ARROW_CACHE` is unset, `generate.py` falls back to streaming
 The Stack from the Hub (or pass `--local_dataset_path`).
 
----
-
-## Quick Start
+## 🚀 Quick Start
 
 Run a single (model, filter) experiment for 5 cumulative rounds:
 
@@ -194,7 +201,7 @@ sbatch src/run_experiment.sh codellama compile
 checkpoints/CSV rows. Key options (see `bash src/run_experiment.sh --help`):
 
 | Option | Default | Meaning |
-|--------|---------|---------|
+| :-- | :-: | :-- |
 | `--rounds N` | 5 | number of self-training rounds |
 | `--num-samples N` | 5000 | training samples kept per round |
 | `--max-steps N` | 3000 | training steps per round |
@@ -213,9 +220,7 @@ checkpoints/CSV rows. Key options (see `bash src/run_experiment.sh --help`):
 5. Next round uses this round's checkpoint as the base model
 ```
 
----
-
-## Reproducing the full grid
+## 🧪 Reproducing the full grid
 
 ```bash
 for model in santacoder starcoder2 qwen25 codellama; do
@@ -233,9 +238,7 @@ Per-model defaults (generation/training batch size, gradient accumulation,
 LiveCodeBench workers) are baked into `run_experiment.sh` so the **effective
 training batch size stays 64** across models for a fair comparison.
 
----
-
-## Results schema
+## 📋 Results schema
 
 Each run appends to `results/{model}/{filter}/results.csv` with a unified schema
 so all 20 runs merge cleanly:
@@ -251,9 +254,7 @@ generation_time_sec, training_time_sec, eval_time_sec, timestamp
 `aggregate_results.py` reads these and emits `all_results.csv`, a round-5 summary,
 a "collapse speed" table, and per-metric trend figures under `results/summary/`.
 
----
-
-## Notes & known pitfalls
+## 🚧 Notes & known pitfalls
 
 - **SantaCoder + `transformers >= 4.36`** breaks the KV cache — keep `==4.35.2`.
 - **PYTHONPATH** must include the repo root, or `from src.config import ...` fails.
@@ -261,20 +262,18 @@ a "collapse speed" table, and per-metric trend figures under `results/summary/`.
 - **EvalPlus** caches `*_eval_results.json`; the code deletes stale files to force re-evaluation.
 - See `docs/DESIGN.md` and `docs/PROJECT_SPEC.md` for the complete design rationale, hyperparameters, and per-model details.
 
----
-
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 If you use this code, please cite the paper:
 
@@ -290,7 +289,7 @@ If you use this code, please cite the paper:
 }
 ```
 
-## License
+## 📜 License
 
 Released under the [MIT License](LICENSE). The bundled model configs reference
 third-party models and datasets (The Stack, EvalPlus, LiveCodeBench, and the
